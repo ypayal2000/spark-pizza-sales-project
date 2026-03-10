@@ -1,0 +1,270 @@
+{
+  "datasets": [
+    {
+      "name": "119f28f2",
+      "displayName": "Top 10 Pizza",
+      "queryLines": [
+        "select name, total_revenue from gold_sales_by_pizza\r\n",
+        "order by total_revenue desc\r\n",
+        "limit 10;"
+      ]
+    },
+    {
+      "name": "6c0ee9c9",
+      "displayName": "Monthly revenue",
+      "queryLines": [
+        "SELECT month, monthly_revenue\r\n",
+        "FROM gold_sales_by_month\r\n",
+        "ORDER BY month;"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "934d6261",
+      "displayName": "dashboard",
+      "layout": [
+        {
+          "widget": {
+            "name": "30354499",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "119f28f2",
+                  "fields": [
+                    {
+                      "name": "sum(total_revenue)",
+                      "expression": "SUM(`total_revenue`)"
+                    },
+                    {
+                      "name": "name",
+                      "expression": "`name`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(total_revenue)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Total Revenue"
+                },
+                "color": {
+                  "fieldName": "name",
+                  "displayName": "Pizza name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 10,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "1bad9f49",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6c0ee9c9",
+                  "fields": [
+                    {
+                      "name": "month",
+                      "expression": "`month`"
+                    },
+                    {
+                      "name": "monthly_revenue",
+                      "expression": "`monthly_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "month",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "monthly_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 10,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "d8044704",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block;\"><span style=\"font-size: 24px;\">**Pizza Sales Dashboard**</span></span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 1
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "91e938aa",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "pizza-name",
+            "queries": [
+              {
+                "name": "dashboards/01f11c81100e159fb7fe3b47bb1c5b5f/datasets/01f11c812fd51211acbb88458d833f6d_name",
+                "query": {
+                  "datasetName": "119f28f2",
+                  "fields": [
+                    {
+                      "name": "name",
+                      "expression": "`name`"
+                    },
+                    {
+                      "name": "name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Pizza name"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "name",
+                    "queryName": "dashboards/01f11c81100e159fb7fe3b47bb1c5b5f/datasets/01f11c812fd51211acbb88458d833f6d_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "cc9a5607",
+            "queries": [
+              {
+                "name": "dashboards/01f11c81100e159fb7fe3b47bb1c5b5f/datasets/01f11c812fd51211acbb88458d833f6d_total_revenue",
+                "query": {
+                  "datasetName": "119f28f2",
+                  "fields": [
+                    {
+                      "name": "min(total_revenue)",
+                      "expression": "MIN(`total_revenue`)"
+                    },
+                    {
+                      "name": "max(total_revenue)",
+                      "expression": "MAX(`total_revenue`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true
+              },
+              "selection": {
+                "defaultSelection": {
+                  "range": {
+                    "dataType": "DOUBLE",
+                    "min": {
+                      "value": "25000"
+                    },
+                    "max": {
+                      "value": "50000"
+                    }
+                  }
+                }
+              },
+              "widgetType": "range-slider",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "total_revenue",
+                    "queryName": "dashboards/01f11c81100e159fb7fe3b47bb1c5b5f/datasets/01f11c812fd51211acbb88458d833f6d_total_revenue"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
